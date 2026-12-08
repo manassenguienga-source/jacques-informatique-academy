@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="jia_night_blue">#061124</color>
+    <color name="jia_electric_blue">#1E88E5</color>
+    <color name="jia_cyan">#00E5FF</color>
+    <color name="jia_metallic_gray">#8D99AE</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+</resources>

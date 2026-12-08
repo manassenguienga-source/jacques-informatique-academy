@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<full-backup-content>
+    <exclude domain="sharedpref" path="com.google.firebase.auth.api.Store." />
+    <exclude domain="sharedpref" path="com.google.firebase.appcheck.debug.store." />
+    <exclude domain="database" path="jia_academy_local.db" />
+</full-backup-content>

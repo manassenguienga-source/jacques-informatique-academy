@@ -1,0 +1,177 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Learner profile, school track (H3/H4/H5/Pro), XP, badges, and progress metrics.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string", "description": "Learner display name" },
+        "photoUrl": { "type": "string", "description": "Optional profile avatar URL" },
+        "track": {
+          "type": "string",
+          "enum": ["H3", "H4", "H5", "ETUDIANT", "TECHNICIEN", "PRO"],
+          "description": "Academic or professional track"
+        },
+        "levelName": { "type": "string", "description": "Current academy rank" },
+        "xp": { "type": "integer", "description": "Total experience points" },
+        "completedCourseIds": { "type": "array", "description": "Completed course IDs" },
+        "favoriteCourseIds": { "type": "array", "description": "Bookmarked course IDs" },
+        "recentCourseIds": { "type": "array", "description": "Recently opened course IDs" },
+        "earnedBadges": { "type": "array", "description": "Unlocked badge identifiers" },
+        "dailyGoalMinutes": { "type": "integer", "description": "Daily study target in minutes" },
+        "studyMinutesToday": { "type": "integer", "description": "Minutes studied today" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp on creation" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp on update" }
+      },
+      "required": ["userId", "displayName", "track", "levelName", "xp", "completedCourseIds", "favoriteCourseIds", "recentCourseIds", "earnedBadges", "dailyGoalMinutes", "studyMinutesToday", "createdAt", "updatedAt"]
+    },
+    "QuizResult": {
+      "title": "QuizResult",
+      "description": "Recorded score and gap analysis for a completed quiz or mock exam.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "quizId": { "type": "string" },
+        "quizTitle": { "type": "string" },
+        "category": { "type": "string" },
+        "score": { "type": "integer" },
+        "correctCount": { "type": "integer" },
+        "totalQuestions": { "type": "integer" },
+        "durationSeconds": { "type": "integer" },
+        "weakTopics": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "quizId", "quizTitle", "category", "score", "correctCount", "totalQuestions", "durationSeconds", "weakTopics", "createdAt", "updatedAt"]
+    },
+    "TpProgress": {
+      "title": "TpProgress",
+      "description": "Learner progress across JIA Practical Lab exercises.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tpId": { "type": "string" },
+        "completedSteps": { "type": "array" },
+        "completed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tpId", "completedSteps", "completed", "createdAt", "updatedAt"]
+    },
+    "CustomCourse": {
+      "title": "CustomCourse",
+      "description": "Admin-managed courses and verified H3/H4/H5 official curriculum subjects.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "level": { "type": "string" },
+        "subjectType": { "type": "string" },
+        "summary": { "type": "string" },
+        "contentMarkdown": { "type": "string" },
+        "durationMinutes": { "type": "integer" },
+        "authorUid": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "department", "level", "subjectType", "summary", "contentMarkdown", "durationMinutes", "authorUid", "published", "createdAt", "updatedAt"]
+    },
+    "CustomQuiz": {
+      "title": "CustomQuiz",
+      "description": "Admin-created evaluation quiz with native question maps.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "department": { "type": "string" },
+        "level": { "type": "string" },
+        "timeLimitMinutes": { "type": "integer" },
+        "questions": { "type": "array" },
+        "authorUid": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "department", "level", "timeLimitMinutes", "questions", "authorUid", "published", "createdAt", "updatedAt"]
+    },
+    "LibraryDoc": {
+      "title": "LibraryDoc",
+      "description": "Admin-published technical sheets, install guides, and study documents.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "category": { "type": "string" },
+        "level": { "type": "string" },
+        "docType": { "type": "string" },
+        "summary": { "type": "string" },
+        "bodyContent": { "type": "string" },
+        "authorUid": { "type": "string" },
+        "published": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "category", "level", "docType", "summary", "bodyContent", "authorUid", "published", "createdAt", "updatedAt"]
+    },
+    "Announcement": {
+      "title": "Announcement",
+      "description": "Official academy notices published by admins.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "message": { "type": "string" },
+        "priority": { "type": "string", "enum": ["INFO", "IMPORTANT", "URGENT"] },
+        "authorUid": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "message", "priority", "authorUid", "active", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted administrator grant document.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "label": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "label", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile and progression."
+    },
+    "/users/{userId}/quiz_results/{resultId}": {
+      "schema": { "$ref": "#/entities/QuizResult" },
+      "description": "Per-user quiz and exam history."
+    },
+    "/users/{userId}/tp_progress/{tpId}": {
+      "schema": { "$ref": "#/entities/TpProgress" },
+      "description": "Per-user practical lab step completion."
+    },
+    "/custom_courses/{courseId}": {
+      "schema": { "$ref": "#/entities/CustomCourse" },
+      "description": "Admin-managed courses and H3/H4/H5 subjects."
+    },
+    "/custom_quizzes/{quizId}": {
+      "schema": { "$ref": "#/entities/CustomQuiz" },
+      "description": "Admin-managed quizzes."
+    },
+    "/library_docs/{docId}": {
+      "schema": { "$ref": "#/entities/LibraryDoc" },
+      "description": "Admin-managed library documents."
+    },
+    "/announcements/{announcementId}": {
+      "schema": { "$ref": "#/entities/Announcement" },
+      "description": "Academy announcements."
+    },
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized admin UID registry."
+    }
+  }
+}

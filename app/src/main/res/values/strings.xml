@@ -1,0 +1,34 @@
+<resources>
+    <string name="app_name">Jacques Informatique Academy</string>
+    <string name="app_short_name">JIA</string>
+    <string name="app_slogan">Apprendre, pratiquer et maîtriser l\'informatique.</string>
+    <string name="app_tagline">LA CONNAISSANCE INFORMATIQUE À PORTÉE DE MAIN.</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_home">Accueil</string>
+    <string name="nav_courses">Formations</string>
+    <string name="nav_lab">Laboratoire</string>
+    <string name="nav_ai">JIA AI</string>
+    <string name="nav_profile">Profil</string>
+
+    <!-- Auth -->
+    <string name="auth_title">Bienvenue à Jacques Informatique Academy</string>
+    <string name="auth_subtitle">Connectez-vous avec Google pour synchroniser vos cours, votre progression H3/H4/H5, vos résultats et votre assistant JIA AI.</string>
+    <string name="auth_google_button">Continuer avec Google</string>
+    <string name="auth_loading">Connexion en cours…</string>
+    <string name="auth_sign_out">Se déconnecter</string>
+
+    <!-- Network / Offline -->
+    <string name="status_online">En ligne • Synchronisé</string>
+    <string name="status_offline">Hors connexion • Cours et quiz locaux disponibles</string>
+    <string name="ai_offline_notice">JIA AI nécessite une connexion Internet active pour communiquer avec le serveur sécurisé Gemini.</string>
+
+    <!-- Certifications Disclaimer -->
+    <string name="cert_disclaimer">Préparation pédagogique uniquement : Jacques Informatique Academy prépare aux examens officiels (Cisco CCNA, CompTIA A+, Network+, Linux Essentials) mais ne délivre pas ces certifications officielles.</string>
+
+    <!-- H3 H4 H5 Official Notice -->
+    <string name="official_curriculum_notice">Structure adaptable : les programmes officiels des séries techniques H3, H4 et H5 (Congo-Brazzaville) doivent être vérifiés et saisis par l\'administrateur à partir des arrêtés officiels.</string>
+
+    <!-- Legal / Privacy -->
+    <string name="privacy_policy_title">Politique de confidentialité</string>
+</resources>

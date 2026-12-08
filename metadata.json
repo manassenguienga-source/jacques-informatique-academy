@@ -1,0 +1,6 @@
+{
+  "name": "Jacques Informatique Academy",
+  "description": "Académie informatique mobile complète : Maintenance, Systèmes (Windows/Linux), Réseaux, Programmation, Séries H3/H4/H5, Laboratoire pratique, Cybersécurité, Bibliothèque et Assistant JIA AI.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
