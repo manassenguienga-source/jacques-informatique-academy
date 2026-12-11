@@ -24,6 +24,9 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleDebug
 
+      - name: Afficher SHA-1 de lAPK
+        run: find . -name "*.apk" -exec keytool -printcert -jarfile {} \;
+
       - name: Recuperer APK
         uses: actions/upload-artifact@v4
         with:
