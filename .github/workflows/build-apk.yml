@@ -25,7 +25,11 @@ jobs:
           ./gradlew assembleDebug
 
       - name: Afficher SHA-1 de lAPK
-        run: find . -name "*.apk" -exec keytool -printcert -jarfile {} \;
+        run: |
+          APKSIGNER=$(find $ANDROID_HOME/build-tools -name apksigner | sort | tail -1)
+          for f in app/build/outputs/apk/debug/*.apk; do
+            $APKSIGNER verify --print-certs "$f"
+          done
 
       - name: Recuperer APK
         uses: actions/upload-artifact@v4
